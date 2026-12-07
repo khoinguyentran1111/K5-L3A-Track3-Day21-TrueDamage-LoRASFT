@@ -46,7 +46,7 @@ Ghi chú khi chạy trên Windows (đã gặp ở CP2):
 
 ## NguyenDucMinh-2A202603765
 
-- Checkpoint đã làm: CP3, CP4 (được phân công, đang làm)
-- Đã làm gì: Chạy so sánh base (prompt `zero` và `few`) với adapted trên cùng dev task IDs, k = 3, kèm regression SQL;
-  export GGUF (f16, Q8_0, Q4_K_M) và chạy lại dev slice; điền REPORT §3–5 và chạy `verify.py`.
+- Checkpoint đã làm: CP3, CP4, kiểm tra cuối (`verify.py`)
+- Đã làm gì: Chạy so sánh live trên RTX 3050 Ti Laptop 4 GB (`bf16`, `--batch 2`, `USE_HUB_KERNELS=NO`) giữa base (`zero`, `few`) và `adapted` (`zero`) trên cùng 60 task dev contract `tool` với k = 3 (`base-tool-few` pass^k 0.25 → `adapted-tool-zero` pass^k 0.95), kèm regression contract `sql` (`base-sql-few` 0.15 → `adapted-sql-few` 0.3833). Merge và export GGUF (`f16`, `Q8_0`, `Q4_K_M`) bằng `llama.cpp` `b12977` và chạy lại 30 task dev qua `llama-server` (cả 3 bản giữ nguyên pass^k 0.9667, chat template nằm trong GGUF). Điền REPORT §3–5 và chạy `verify.py` (0 FAIL).
+- Bằng chứng: `results/base-tool-zero.json`, `results/base-tool-few.json`, `results/base-sql-few.json`, `results/adapted-tool-zero.json`, `results/adapted-sql-few.json`, `results/compare.json`, `results/summary.md`, `results/export.json`, `results/export-n21-*.json`, `submission/REPORT.md`.
 - Đóng góp: 50%
