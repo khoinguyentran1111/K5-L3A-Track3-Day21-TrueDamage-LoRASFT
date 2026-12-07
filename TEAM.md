@@ -1,27 +1,41 @@
 # LAB 21 · Nhóm
 
-Tên nhóm: [điền] · Lớp: [L3A / L3B] · Repo: [điền tên repo theo SUBMISSION.md]
+Tên nhóm: TrueDamage · Lớp: L3A · Repo: `K5-L3A-Track3-Day21-TrueDamage-LoRASFT`
+(https://github.com/khoinguyentran1111/K5-L3A-Track3-Day21-TrueDamage-LoRASFT)
 
 | STT | Họ và tên | MSSV | Vai trò | Đã nộp link LMS |
 |---|---|---|---|---|
-| 1 | [điền] (trưởng nhóm) | [điền] | [điền] | [có / chưa] |
-| 2 | [điền] | [điền] | [điền] | [có / chưa] |
-| 3 | [điền] | [điền] | [điền] | [có / chưa] |
+| 1 | Nguyễn Trần Anh Khôi (trưởng nhóm) | 2A202603422 | CP1 mask audit · CP2 data + train LoRA · REPORT §1–2 · quản lý repo | chưa |
+| 2 | Nguyễn Đức Minh | 2A202603765 | CP3 base vs adapted + regression · CP4 export GGUF · REPORT §3–5 · `verify.py` | chưa |
 
-Nhóm 1 người chỉ cần điền dòng 1. Xoá các dòng không dùng.
+## Phân công
+
+Đường đi: **LogiX** (dữ liệu và benchmark có sẵn), model `Qwen/Qwen3-0.6B`, train contract A (tool-call), đo regression trên contract B (SQL).
+
+| Checkpoint | Người làm | Lệnh | Sản phẩm |
+|---|---|---|---|
+| CP1 · Mask audit | Khôi | `python steps/1_mask_audit.py` (+ `--mode everything` để so sánh) | `submission/mask_audit.md`, `results/mask_audit.json` |
+| CP2 · Data + train | Khôi | `python steps/2_train.py --smoke` rồi `python steps/2_train.py` | `adapters/n21-lora/` (link trong REPORT), REPORT §1–2 |
+| CP3 · So sánh | Minh | `python steps/3_compare.py --adapter adapters/n21-lora` | `results/base-*.json`, `results/adapted-*.json`, `results/compare.json`, `results/summary.md`, REPORT §3 |
+| CP4 · Export | Minh | `python steps/4_export.py --adapter adapters/n21-lora --limit 30` | `results/export.json`, link GGUF, REPORT §4 |
+| Kiểm tra cuối | Minh (Khôi review) | `python verify.py` | REPORT §5, không còn dòng `FAIL` |
+
+Bàn giao giữa hai người: Khôi đưa adapter `adapters/n21-lora/` (kèm `train_meta.json`) lên Drive/HF và ghi link vào REPORT;
+Minh tải adapter về đúng thư mục đó rồi chạy CP3, CP4 trên cùng adapter. Không đổi `--limit` giữa các run CP3.
 
 # Cá nhân
 
-Mỗi thành viên có một mục, đặt tên theo mẫu `## HoVaTen-MSSV` (không dấu).
+## NguyenTranAnhKhoi-2A202603422
 
-## NguyenVanA-2201234
+- Checkpoint đã làm: CP1, CP2
+- Đã làm gì: Đổi tên repo theo mẫu nhóm và chia việc. Chạy mask audit trên row tool-call 4 quyết định (mode `decision` và
+  `everything`), đọc mask và viết nhận xét trong `submission/mask_audit.md`. Chạy smoke run rồi train LoRA r=16 α=32
+  all-linear lr 2e-4 1 epoch trên pool tool-call đã lọc theo verdict, ghi config, số dòng, thời gian và loss vào REPORT §1–2.
+- Đóng góp: 50%
 
-- Checkpoint đã làm: [CP1 / CP2 / CP3 / CP4]
-- Đã làm gì: [viết 2–3 câu]
-- Đóng góp: [số]%
+## NguyenDucMinh-2A202603765
 
-## HoVaTen-MSSV
-
-- Checkpoint đã làm: [điền]
-- Đã làm gì: [viết 2–3 câu]
-- Đóng góp: [số]%
+- Checkpoint đã làm: CP3, CP4 (được phân công, đang làm)
+- Đã làm gì: Chạy so sánh base (prompt `zero` và `few`) với adapted trên cùng dev task IDs, k = 3, kèm regression SQL;
+  export GGUF (f16, Q8_0, Q4_K_M) và chạy lại dev slice; điền REPORT §3–5 và chạy `verify.py`.
+- Đóng góp: 50%
