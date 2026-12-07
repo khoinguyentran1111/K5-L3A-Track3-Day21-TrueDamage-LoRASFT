@@ -3,7 +3,7 @@
 Nhóm: TrueDamage (Nguyễn Trần Anh Khôi, Nguyễn Đức Minh) · Máy: train trên laptop NVIDIA RTX 3050 Laptop 4 GB (bf16); CP3/CP4: [điền máy của Minh] · Adapter: live do nhóm train
 Đường: LogiX · Model: Qwen3-0.6B
 Repo: K5-L3A-Track3-Day21-TrueDamage-LoRASFT · Thành viên và đóng góp: xem `TEAM.md`
-Link adapter / GGUF: [điền link HF hoặc Drive] · Công cụ AI đã dùng: Claude Code (đọc code, chạy lệnh, soạn nháp nhận xét; số liệu lấy từ `results/` và `train_meta.json`)
+Link adapter: https://drive.google.com/drive/folders/1iHNsy13mOjyzrfX8GOCy9vHABjaqitSr (`n21-lora.zip`, SHA-256 `c53e694f…e5239d`) · GGUF: [điền link GGUF sau CP4] · Công cụ AI đã dùng: Claude Code (đọc code, chạy lệnh, soạn nháp nhận xét; số liệu lấy từ `results/` và `train_meta.json`)
 
 ## 1 · Mask audit
 Trên row A-0002 quyết định 3/4, chỉ 37/1194 token (3.1%) mang loss: đúng khối `<tool_call>…</tool_call><|im_end|>` của

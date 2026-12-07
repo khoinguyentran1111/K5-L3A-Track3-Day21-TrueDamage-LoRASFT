@@ -20,8 +20,11 @@ Tên nhóm: TrueDamage · Lớp: L3A · Repo: `K5-L3A-Track3-Day21-TrueDamage-Lo
 | CP4 · Export | Minh | `python steps/4_export.py --adapter adapters/n21-lora --limit 30` | `results/export.json`, link GGUF, REPORT §4 |
 | Kiểm tra cuối | Minh (Khôi review) | `python verify.py` | REPORT §5, không còn dòng `FAIL` |
 
-Bàn giao giữa hai người: Khôi đưa adapter `adapters/n21-lora/` (kèm `train_meta.json`) lên Drive/HF và ghi link vào REPORT;
-Minh tải adapter về đúng thư mục đó rồi chạy CP3, CP4 trên cùng adapter. Không đổi `--limit` giữa các run CP3.
+Bàn giao giữa hai người: adapter đã ở https://drive.google.com/drive/folders/1iHNsy13mOjyzrfX8GOCy9vHABjaqitSr
+(`n21-lora.zip`, 39.5 MB, SHA-256 `c53e694fa44ab26837c608142b660008c1c2fbead4e4d5eb5629668770e5239d`).
+Zip chứa file ở gốc, nên giải nén **vào** thư mục `adapters/n21-lora/` (phải thấy `adapters/n21-lora/adapter_config.json`),
+ví dụ PowerShell: `Expand-Archive n21-lora.zip -DestinationPath adapters/n21-lora`. Minh chạy CP3, CP4 trên đúng adapter này;
+không đổi `--limit` giữa các run CP3. Sau CP4, upload GGUF lên cùng thư mục Drive và điền link GGUF vào đầu REPORT.
 
 Ghi chú khi chạy trên Windows (đã gặp ở CP2):
 - transformers 5.26 tự tải kernel `liger` từ Hub và đòi `triton` (không có trên Windows): đặt `USE_HUB_KERNELS=NO` trước khi chạy.
