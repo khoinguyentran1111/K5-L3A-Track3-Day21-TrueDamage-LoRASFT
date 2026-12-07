@@ -39,6 +39,7 @@ class Config:
     out: str = "adapters/n21-lora"
     data: str | None = None                # free track: your own dataset (JSONL / hf:…); None = LogiX pool
     mask: str = "last"                     # free track: "last" (one row per assistant turn) | "all-assistant"
+    trim_logits: bool = False              # compute logits only from the first supervised token on (small GPUs)
 
 
 def build_dataset(tok, cfg: Config):
@@ -91,8 +92,15 @@ def build_custom_dataset(tok, cfg: Config):
 
 
 class Collator:
-    def __init__(self, pad_id: int):
+    """Right-pads a batch. With trim=True it also asks the model for the logits of the last K positions only
+    (`logits_to_keep=K`) and passes the matching last K labels. K reaches one token before the first
+    supervised label of every row, so every supervised token is still predicted from the same logit and the
+    loss is the same number; the [seq × 152k-vocab] logits tensor just shrinks to [K × vocab]. That is what
+    lets a 1.4k-token row train on a 4 GB GPU."""
+
+    def __init__(self, pad_id: int, trim: bool = False):
         self.pad = pad_id
+        self.trim = trim
 
     def __call__(self, batch):
         import torch
@@ -105,6 +113,13 @@ class Collator:
             ids[i, :L] = torch.tensor(b["input_ids"])
             lab[i, :L] = torch.tensor(b["labels"])
             att[i, :L] = 1
+        if self.trim:
+            sup = (lab != IGNORE).int()
+            first = torch.where(sup.any(1), sup.argmax(1), torch.full((len(batch),), n - 1))
+            k = int(n - first.min().item() + 1)
+            if k < n:
+                return {"input_ids": ids, "labels": lab[:, -k:].contiguous(), "attention_mask": att,
+                        "logits_to_keep": k}
         return {"input_ids": ids, "labels": lab, "attention_mask": att}
 
 
@@ -156,7 +171,7 @@ def train(cfg: Config) -> dict:
         report_to=[], seed=cfg.seed, bf16=dev.precision == "bf16", fp16=dev.precision == "fp16",
         use_cpu=dev.device == "cpu", remove_unused_columns=False, dataloader_pin_memory=False,
     )
-    trainer = Trainer(model=model, args=args, train_dataset=ds, data_collator=Collator(tok.pad_token_id),
+    trainer = Trainer(model=model, args=args, train_dataset=ds, data_collator=Collator(tok.pad_token_id, cfg.trim_logits),
                       callbacks=[Log()])
     t0 = time.time()
     trainer.train()

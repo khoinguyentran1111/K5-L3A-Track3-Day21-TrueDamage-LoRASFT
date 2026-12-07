@@ -12,8 +12,20 @@ database chứ không phải của model; train lên nó là dạy model tự b�
 (True), còn render cả trajectory chỉ đúng prefix 1/4 lượt, nên phải tách mỗi quyết định thành một dòng.
 
 ## 2 · Train
-Config: [điền r, α, target modules, lr, epochs] · rows: [số] · thời gian: [số] phút.
-[viết 1–2 câu: loss nói gì, và vì sao không dùng nó để kết luận]
+Config: LoRA r=16, α=32, dropout 0.05, all-linear (q/k/v/o/gate/up/down), lr 2e-4 cosine (warmup 10), 1 epoch,
+effective batch 8 (1 × 8 accumulation), bf16, seed 21; 10,092,544 tham số train / 606M (1.67%) · rows: 1040 (contract tool)
+· thời gian: 35.3 phút (130 step, RTX 3050 Laptop 4 GB). Bằng chứng: `results/train_meta.json`, `results/train_log.txt`.
+
+Dữ liệu: pool N19 1058 lượt → 782 sau lọc verdict PASS → 727 sau khử trùng → 1040 dòng tool-call (mỗi quyết định một
+dòng), 1,118,648 token trong đó 34,400 (3.08%) mang loss. Tách theo `task_id`: mỗi contract 360 task train / 60 task dev,
+`assert_no_leak` xác nhận không task dev nào vào train. Lệch duy nhất so với config chuẩn: GPU 4 GB bị OOM ở dòng dài nhất
+(1428 token, logits 1428 × 152k vocab), nên nhóm thêm cờ `--trim-logits` chỉ tính logits từ token supervised đầu tiên;
+mask và loss giữ nguyên (kiểm trên cùng batch: 0.86967 = 0.86967), bộ nhớ đỉnh còn 1.8 GB.
+
+Loss đi từ 0.68 (step 5) xuống 0.018 ở step 30 rồi dao động 0.001–0.024 tới cuối (step 130: 0.0049). Loss gần 0 chỉ nói
+model chép được định dạng `<tool_call>` theo schema trên chính các task train, vốn rất khuôn mẫu; nó không nói model có
+áp đúng 5 luật vận hành trên task dev chưa thấy, cũng không nói gì về contract SQL. Vì vậy nhóm không chọn adapter theo
+loss mà để bước 3 trả lời bằng pass^k trên dev.
 
 ## 3 · Base vs adapted trên cùng dev task / benchmark item IDs (k = [số])
 

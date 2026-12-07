@@ -1,0 +1,38 @@
+== train ('tool',) · r=16 α=32 lr=0.0002 epochs=1.0 → adapters/n21-lora ==
+device: NVIDIA GeForce RTX 3050 Laptop GPU: Ampere+ → bf16
+dataset: {"read": 1058, "after_verdict_filter": 782, "after_dedupe": 727, "rows": 1040, "tokens": 1118648, "supervised_tokens": 34400, "supervised_share": 0.0308}
+d:\AIVin\K5-L3A-Track3-Day21-NguyenTranAnhKhoi-2A202603422-LoRASFT\.venv\Lib\site-packages\transformers\modeling_utils.py:3206: FutureWarning: `gradient_checkpointing_enable` is deprecated and will be removed in v6. Use `activation_checkpointing_enable` instead.
+  warnings.warn(
+trainable params: 10,092,544 / 606,142,464 (1.67%)
+{'loss': '0.6816', 'grad_norm': '3.853', 'learning_rate': '8e-05', 'epoch': '0.03846'}
+{'loss': '0.4262', 'grad_norm': '2.966', 'learning_rate': '0.00018', 'epoch': '0.07692'}
+{'loss': '0.2254', 'grad_norm': '1.518', 'learning_rate': '0.0001995', 'epoch': '0.1154'}
+{'loss': '0.107', 'grad_norm': '0.9773', 'learning_rate': '0.0001972', 'epoch': '0.1538'}
+{'loss': '0.05803', 'grad_norm': '0.6187', 'learning_rate': '0.0001934', 'epoch': '0.1923'}
+{'loss': '0.01817', 'grad_norm': '0.4511', 'learning_rate': '0.0001879', 'epoch': '0.2308'}
+{'loss': '0.009353', 'grad_norm': '0.1462', 'learning_rate': '0.0001809', 'epoch': '0.2692'}
+{'loss': '0.02024', 'grad_norm': '0.1037', 'learning_rate': '0.0001725', 'epoch': '0.3077'}
+{'loss': '0.003963', 'grad_norm': '0.2036', 'learning_rate': '0.0001629', 'epoch': '0.3462'}
+{'loss': '0.01124', 'grad_norm': '0.1437', 'learning_rate': '0.0001522', 'epoch': '0.3846'}
+{'loss': '0.00811', 'grad_norm': '0.4113', 'learning_rate': '0.0001407', 'epoch': '0.4231'}
+{'loss': '0.001177', 'grad_norm': '0.2073', 'learning_rate': '0.0001284', 'epoch': '0.4615'}
+{'loss': '0.002397', 'grad_norm': '0.08769', 'learning_rate': '0.0001156', 'epoch': '0.5'}
+{'loss': '0.005248', 'grad_norm': '0.6031', 'learning_rate': '0.0001026', 'epoch': '0.5385'}
+{'loss': '0.000706', 'grad_norm': '0.01264', 'learning_rate': '8.955e-05', 'epoch': '0.5769'}
+{'loss': '0.0192', 'grad_norm': '1.775', 'learning_rate': '7.666e-05', 'epoch': '0.6154'}
+{'loss': '0.02441', 'grad_norm': '0.7966', 'learning_rate': '6.416e-05', 'epoch': '0.6538'}
+{'loss': '0.01666', 'grad_norm': '0.02188', 'learning_rate': '5.228e-05', 'epoch': '0.6923'}
+{'loss': '0.001519', 'grad_norm': '0.01996', 'learning_rate': '4.122e-05', 'epoch': '0.7308'}
+{'loss': '0.001524', 'grad_norm': '0.02228', 'learning_rate': '3.116e-05', 'epoch': '0.7692'}
+{'loss': '0.001194', 'grad_norm': '0.03792', 'learning_rate': '2.229e-05', 'epoch': '0.8077'}
+{'loss': '0.004253', 'grad_norm': '0.06855', 'learning_rate': '1.474e-05', 'epoch': '0.8462'}
+{'loss': '0.004558', 'grad_norm': '0.01633', 'learning_rate': '8.645e-06', 'epoch': '0.8846'}
+{'loss': '0.002878', 'grad_norm': '0.06454', 'learning_rate': '4.118e-06', 'epoch': '0.9231'}
+{'loss': '0.002029', 'grad_norm': '0.06387', 'learning_rate': '1.231e-06', 'epoch': '0.9615'}
+{'loss': '0.004933', 'grad_norm': '0.006821', 'learning_rate': '3.427e-08', 'epoch': '1'}
+{'train_runtime': '2120', 'train_samples_per_second': '0.491', 'train_steps_per_second': '0.061', 'train_loss': '0.06392', 'epoch': '1'}
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+saved adapter → D:\AIVin\K5-L3A-Track3-Day21-NguyenTranAnhKhoi-2A202603422-LoRASFT\adapters\n21-lora  (35.3 min)
+rows 1040 · supervised 3.1% of tokens · 10,092,544 trainable params · 35.3 min
+Loss giảm chưa nói lên điều gì. Bước 3 mới trả lời: model có làm đúng task trên dev không?
+exit=0  

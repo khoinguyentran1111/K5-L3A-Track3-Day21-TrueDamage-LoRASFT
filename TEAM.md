@@ -23,14 +23,22 @@ Tên nhóm: TrueDamage · Lớp: L3A · Repo: `K5-L3A-Track3-Day21-TrueDamage-Lo
 Bàn giao giữa hai người: Khôi đưa adapter `adapters/n21-lora/` (kèm `train_meta.json`) lên Drive/HF và ghi link vào REPORT;
 Minh tải adapter về đúng thư mục đó rồi chạy CP3, CP4 trên cùng adapter. Không đổi `--limit` giữa các run CP3.
 
+Ghi chú khi chạy trên Windows (đã gặp ở CP2):
+- transformers 5.26 tự tải kernel `liger` từ Hub và đòi `triton` (không có trên Windows): đặt `USE_HUB_KERNELS=NO` trước khi chạy.
+- GPU 4 GB bị OOM ở dòng dài (~1.4k token, vocab 152k): CP2 thêm cờ `--trim-logits` (chỉ tính logits từ token supervised
+  đầu tiên, loss y hệt; đã kiểm 0.86967 = 0.86967). CP3 trên GPU nhỏ: giảm `--batch` (mặc định 16), ví dụ `--batch 4`.
+
 # Cá nhân
 
 ## NguyenTranAnhKhoi-2A202603422
 
 - Checkpoint đã làm: CP1, CP2
-- Đã làm gì: Đổi tên repo theo mẫu nhóm và chia việc. Chạy mask audit trên row tool-call 4 quyết định (mode `decision` và
-  `everything`), đọc mask và viết nhận xét trong `submission/mask_audit.md`. Chạy smoke run rồi train LoRA r=16 α=32
-  all-linear lr 2e-4 1 epoch trên pool tool-call đã lọc theo verdict, ghi config, số dòng, thời gian và loss vào REPORT §1–2.
+- Đã làm gì: Đổi tên repo theo mẫu nhóm và chia việc. Chạy mask audit trên A-0002 quyết định 3/4 (37/1194 token mang
+  loss; mode `everything` là 1194/1194), viết nhận xét trong `submission/mask_audit.md`. Chạy smoke run (32 dòng, 1.5 phút)
+  rồi train LoRA r=16 α=32 all-linear lr 2e-4 1 epoch trên 1040 dòng tool-call (35.3 phút, RTX 3050 4 GB); sửa OOM bằng cờ
+  `--trim-logits` (cùng loss, đã kiểm), ghi config, số dòng, thời gian, loss vào REPORT §1–2 và `results/train_meta.json`.
+- Bằng chứng: `submission/mask_audit.md`, `results/mask_audit.json`, `results/train_meta.json`, `results/train_log.txt`,
+  thay đổi trong `labkit/train.py` và `steps/2_train.py`.
 - Đóng góp: 50%
 
 ## NguyenDucMinh-2A202603765
