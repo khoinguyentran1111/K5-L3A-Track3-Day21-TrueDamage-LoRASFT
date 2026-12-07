@@ -5,8 +5,8 @@ Tên nhóm: TrueDamage · Lớp: L3A · Repo: `K5-L3A-Track3-Day21-TrueDamage-Lo
 
 | STT | Họ và tên | MSSV | Vai trò | Đã nộp link LMS |
 |---|---|---|---|---|
-| 1 | Nguyễn Trần Anh Khôi (trưởng nhóm) | 2A202603422 | CP1 mask audit · CP2 data + train LoRA · REPORT §1–2 · quản lý repo | chưa |
-| 2 | Nguyễn Đức Minh | 2A202603765 | CP3 base vs adapted + regression · CP4 export GGUF · REPORT §3–5 · `verify.py` | chưa |
+| 1 | Nguyễn Trần Anh Khôi (trưởng nhóm) | 2A202603422 | CP1 mask audit · CP2 data + train LoRA · REPORT §1–2 · quản lý repo | Đã nộp |
+| 2 | Nguyễn Đức Minh | 2A202603765 | CP3 base vs adapted + regression · CP4 export GGUF · REPORT §3–5 · `verify.py` | Đã nộp |
 
 ## Phân công
 
